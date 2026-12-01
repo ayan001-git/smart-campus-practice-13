@@ -21,4 +21,4 @@ The tests exercise the HTML demo, RoomChecker.js, and Appsmith JSObject1.js, inc
 - [Baseline test output](reports/practice-14-baseline-test-results.txt)
 - [Pull request #3](https://github.com/ayan001-git/smart-campus-practice-13/pull/3)
 
-The PR is awaiting a second independent review after requested updates. The Appsmith editor draft and repository export have the updated text; the published app still awaits the review gate and final publish. Do not merge until the teammate approves.
+PR #3 was approved by the teammate and merged on 1 December 2026 (merge commit `099362b557d6041364b044f44adb4a471b7f32ec`; merge commit: `7ddbdeca015ce7ba4a55e258dc4aef5ecbac875c`). The published Appsmith app was updated and verified with a 121-minute request. See the [collaboration report](reports/practice-14-collaboration.md) for the final status and [screenshots](reports/screenshots/).
