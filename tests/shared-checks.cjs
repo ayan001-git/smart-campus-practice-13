@@ -38,6 +38,8 @@ const cases = [
   ['10:30', '60', false, 'Unavailable', 'overlap', /overlap/i],
   ['11:30', '30', true, 'Unavailable', 'blocked', /blocked/i],
   ['11:30', '0', false, 'Validation error', 'invalid', /whole number/i],
+  ['11:30', '1', false, 'Available', null, /available/i],
+  ['11:30', '1.5', false, 'Validation error', 'invalid', /whole number/i],
   ['11:30', '120', false, 'Available', null, /available/i],
   ['11:30', '121', false, 'Validation error', 'too-long', /Duration exceeds the 120-minute limit\. Enter 1–120 minutes\./],
   ['08:30', '30', false, 'Validation error', 'not-future', /09:00/],
@@ -73,4 +75,4 @@ for (const [index, [start, duration, blocked, title, reason, detail]] of cases.e
 assert.equal(htmlBookings(), fixture);
 assert.equal(JSON.stringify(checker.bookings), fixture);
 assert.equal(JSON.stringify(appsmithChecker.bookings), fixture);
-console.log('T9 PASS | Booking 10:00–11:00 unchanged in all three implementations');
+console.log(`T${cases.length + 1} PASS | Booking 10:00–11:00 unchanged in all three implementations`);
