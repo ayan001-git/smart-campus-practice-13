@@ -16,12 +16,14 @@
 
 ## Group contributions (updated PDF requirement)
 
+The group works on one shared feature: clearer feedback when a room request exceeds 120 minutes, with a regression test. Members contribute different roles to this same feature; each person does not need a separate feature.
+
 | Member | Role and contribution | PR/commit evidence |
 |---|---|---|
-| Tursynmamet Ayan (24B032074) | Author: created the issues, implemented the validation feedback, added and ran regression tests, and prepared the AI review and report. | [PR #3](https://github.com/ayan001-git/smart-campus-practice-13/pull/3); feature commits `fa9f047`, `65631fd`, `0ec8f93`, `59fe12c`, `af06b79`. |
-| Additional group member | Not provided yet. Add a real participant, their contribution, and their PR/commit links. | Pending user-provided details. |
+| Tursynmamet Ayan (24B032074) | Author: created the issues, implemented the validation feedback, added and ran regression tests, and prepared the AI review and report. | [PR #3](https://github.com/ayan001-git/smart-campus-practice-13/pull/3); feature commit `fa9f047`; report commits are recorded in the branch history. |
+| Additional group member | Awaiting the real member's name, role in this shared feature, and evidence link. | Pending user-provided details. |
 
-The updated assignment requires 2–5 real members. This roster is incomplete until at least one additional group member and their actual contribution/evidence are recorded.
+The updated assignment requires 2–5 real members. The shared feature is implemented; the roster remains incomplete until at least one additional participant and their actual contribution/evidence are recorded.
 
 - Existing HTML demo: https://ayan001-git.github.io/smart-campus-practice-13/
 - Existing Appsmith demo: https://smart-campus-practice13.appsmith.com/app/smart-campus-practice-12/page1-6b0582ccb9542a02bf24e57e?environment=production
