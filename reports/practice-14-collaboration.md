@@ -14,7 +14,8 @@
 - Follow-up commits on the branch: `430d2e3` (boundary cases), `699a9e8` (test output), `d74c51d` (Appsmith export), then README/report corrections.
 - Issue #1: clearer over-limit message; owner `ayan001-git`.
 - Issue #2: shared regression coverage; owner `ayan001-git`. Its acceptance criteria now include duration 1 and 1.5.
-- PR #3: https://github.com/ayan001-git/smart-campus-practice-13/pull/3 (open, not merged).
+- PR #3: https://github.com/ayan001-git/smart-campus-practice-13/pull/3 — approved by the independent reviewer and merged on 1 December 2026.
+- Merge commit: `7ddbdeca015ce7ba4a55e258dc4aef5ecbac875c`; follow-up evidence commit: `099362b557d6041364b044f44adb4a471b7f32ec`.
 
 The single shared feature replaces the over-limit message with “Duration exceeds the 120-minute limit. Enter 1–120 minutes.” in the HTML demo, RoomChecker.js, Appsmith JSObject1.js and the repository’s Appsmith JSON export. The validation rule, schedule and booking decision logic are unchanged.
 
@@ -23,13 +24,13 @@ The single shared feature replaces the over-limit message with “Duration excee
 | Member | ID / GitHub | Role and evidence |
 |---|---|---|
 | Tursynmamet Ayan | 24B032074 · `ayan001-git` | Author: implemented the shared feature, extended and ran regression tests, and updated the evidence. |
-| Syrgabayev Nurislam Abdirakhmanuly | 24B032039 · `Nurisssss` | Reviewer: independently ran tests T1–T9, reviewed the diff and left two substantive inline comments. |
+| Syrgabayev Nurislam Abdirakhmanuly | 24B032039 · `Nurisssss` | Reviewer: independently reviewed the diff, left two substantive inline comments, re-ran T1–T11, confirmed both comments were addressed, and approved. |
 
-Review evidence: [Appsmith export comment](https://github.com/ayan001-git/smart-campus-practice-13/pull/3#discussion_r4756371448), [boundary test comment](https://github.com/ayan001-git/smart-campus-practice-13/pull/3#discussion_r4756457880), and [review decision](https://github.com/ayan001-git/smart-campus-practice-13/pull/3#pullrequestreview-6134230315).
+Review evidence: [Appsmith export comment](https://github.com/ayan001-git/smart-campus-practice-13/pull/3#discussion_r4756371448), [boundary test comment](https://github.com/ayan001-git/smart-campus-practice-13/pull/3#discussion_r4756457880), [review decision](https://github.com/ayan001-git/smart-campus-practice-13/pull/3#pullrequestreview-6134230315), and [final approval screenshot](screenshots/reviewer-approval.webp).
 
-Nurisssss’s initial decision was **CHANGES_REQUESTED**. In response, the export JSON was synchronized with the new text, the Appsmith editor draft was updated and its 121-minute preview showed the new message, and tests for 1 and 1.5 minutes were added. I replied to both inline review threads with those results and requested a second review from Nurisssss. A second review and approval are still pending; the author has not approved their own PR. Keep the PR open and unmerged until the reviewer confirms the fixes.
+Nurisssss’s initial decision was **CHANGES_REQUESTED**. The export JSON was synchronized with the new text, the Appsmith editor draft was updated, and tests for 1 and 1.5 minutes were added. After checking those changes, Nurisssss confirmed T1–T11 pass, said both review comments were addressed, and submitted **APPROVED**. The PR was then merged; the author did not approve their own PR.
 
-The published Appsmith app has not been updated yet: its live production version remains the pre-review version. Publish the reviewed draft after the human review gate is satisfied, then confirm the live demo and export match.
+After merge, the Appsmith production app was published and checked using a 121-minute request. It displayed: “Duration exceeds the 120-minute limit. Enter 1–120 minutes.” The live application is [available here](https://smart-campus-practice13.appsmith.com/app/smart-campus-practice-12/page1-6b0582ccb9542a02bf24e57e?environment=production).
 
 ## Test evidence
 
@@ -70,14 +71,14 @@ This is a task specification for optional delegated implementation, not a claim 
 - **Allowed file:** `tests/shared-checks.cjs` only.
 - **Allowed commands:** inspect repository files, run `node tests/shared-checks.cjs`, and run `git diff --check`.
 - **Isolation:** use a feature branch and fictional schedule only; no secrets, network, production data or deployment.
-- **Forbidden:** editing booking logic/data, pushing to `main), merging, or approving its own work.
+- **Forbidden:** editing booking logic/data, pushing to `main`, merging, or approving its own work.
 - **Return:** focused diff, test output and a PR linked to Issue #2.
 - **Human gate / rollback:** teammate review before merge. If a merged change regresses behavior, revert the merge commit with `git revert <merge-commit-sha>`, rerun tests, and record the rollback.
 
 ## Screenshots and remaining evidence
 
-The assignment requests genuine before/after screenshots. They are not in the repository yet, so this evidence item is **incomplete**; no screenshot is claimed or fabricated. Add screenshots of the published before state and reviewed after state, then link them here. After approval, publish the updated Appsmith draft and verify the live page.
+The repository now includes the reviewer’s final approval and terminal output confirming T1–T11: [approval screenshot](screenshots/reviewer-approval.webp) · [test screenshot](screenshots/tests-T1-T11.jpg). The live Appsmith production version was verified after publishing with duration 121 and showed the updated validation message. The assignment also asks for before/after screenshots of that validation message; those two UI screenshots are still not stored in this repository, so that specific evidence item remains **incomplete**.
 
 ## Reflection
 
-A single shared feature let the team divide implementation and review while keeping one traceable change. The reviewer’s comments improved coverage of the complete integer range, and the aligned Appsmith export reduces drift between the code and deliverable. The remaining review, screenshot and production-publish steps are recorded as pending rather than reported as complete.
+A single shared feature let the team divide implementation and review while keeping one traceable change. The reviewer’s comments improved coverage of the complete integer range, and the aligned Appsmith export reduces drift between the code and deliverable. The reviewer approved before merge, and the live Appsmith app was published and verified. The remaining evidence gap is the required pair of before/after UI screenshots of the validation message.
