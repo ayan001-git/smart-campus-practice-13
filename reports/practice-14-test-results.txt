@@ -3,7 +3,9 @@ T2 PASS | Unavailable | HTML: This interval overlaps the existing 10:00–11:00 
 T3 PASS | Unavailable | HTML: Study Room A is blocked. | RoomChecker: Study Room A is blocked. | Appsmith: Study Room A is blocked.
 T4 PASS | Validation error | HTML: Duration must be a whole number between 1 and 120. | RoomChecker: Duration must be a whole number between 1 and 120. | Appsmith: Duration must be a whole number between 1 and 120.
 T5 PASS | Available | HTML: Study Room A is available for that interval. | RoomChecker: Study Room A is available. | Appsmith: Study Room A is available.
-T6 PASS | Validation error | HTML: Duration exceeds the 120-minute limit. Enter 1–120 minutes. | RoomChecker: Duration exceeds the 120-minute limit. Enter 1–120 minutes. | Appsmith: Duration exceeds the 120-minute limit. Enter 1–120 minutes.
-T7 PASS | Validation error | HTML: Start must be later than 09:00. | RoomChecker: Start time must be after 09:00. | Appsmith: Start time must be after 09:00.
-T8 PASS | Available | HTML: Study Room A is available for that interval. | RoomChecker: Study Room A is available. | Appsmith: Study Room A is available.
-T9 PASS | Booking 10:00–11:00 unchanged in all three implementations
+T6 PASS | Validation error | HTML: Duration must be a whole number between 1 and 120. | RoomChecker: Duration must be a whole number between 1 and 120. | Appsmith: Duration must be a whole number between 1 and 120.
+T7 PASS | Available | HTML: Study Room A is available for that interval. | RoomChecker: Study Room A is available. | Appsmith: Study Room A is available.
+T8 PASS | Validation error | HTML: Duration exceeds the 120-minute limit. Enter 1–120 minutes. | RoomChecker: Duration exceeds the 120-minute limit. Enter 1–120 minutes. | Appsmith: Duration exceeds the 120-minute limit. Enter 1–120 minutes.
+T9 PASS | Validation error | HTML: Start must be later than 09:00. | RoomChecker: Start time must be after 09:00. | Appsmith: Start time must be after 09:00.
+T10 PASS | Available | HTML: Study Room A is available for that interval. | RoomChecker: Study Room A is available. | Appsmith: Study Room A is available.
+T11 PASS | Booking 10:00–11:00 unchanged in all three implementations
