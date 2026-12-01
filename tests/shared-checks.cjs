@@ -7,6 +7,8 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const roomCheckerSource = fs.readFileSync(path.join(root, 'low-code', 'RoomChecker.js'), 'utf8');
 const checker = vm.runInNewContext(roomCheckerSource.replace(/^export default /, 'checker = '), {});
+const appsmithSource = fs.readFileSync(path.join(root, 'low-code', 'JSObject1.js'), 'utf8');
+const appsmithChecker = vm.runInNewContext(appsmithSource.replace(/^export default /, 'checker = '), {});
 
 const handlers = {};
 const fields = {
@@ -36,7 +38,10 @@ const cases = [
   ['10:30', '60', false, 'Unavailable', 'overlap', /overlap/i],
   ['11:30', '30', true, 'Unavailable', 'blocked', /blocked/i],
   ['11:30', '0', false, 'Validation error', 'invalid', /whole number/i],
-  ['11:30', '121', false, 'Validation error', 'too-long', /120/],
+  ['11:30', '1', false, 'Available', null, /available/i],
+  ['11:30', '1.5', false, 'Validation error', 'invalid', /whole number/i],
+  ['11:30', '120', false, 'Available', null, /available/i],
+  ['11:30', '121', false, 'Validation error', 'too-long', /Duration exceeds the 120-minute limit\. Enter 1–120 minutes\./],
   ['08:30', '30', false, 'Validation error', 'not-future', /09:00/],
   ['11:00', '60', false, 'Available', null, /available/i],
 ];
@@ -44,6 +49,7 @@ const cases = [
 const fixture = '[{"start":600,"end":660}]';
 assert.equal(htmlBookings(), fixture);
 assert.equal(JSON.stringify(checker.bookings), fixture);
+assert.equal(JSON.stringify(appsmithChecker.bookings), fixture);
 
 for (const [index, [start, duration, blocked, title, reason, detail]] of cases.entries()) {
   fields.start.value = start;
@@ -58,9 +64,15 @@ for (const [index, [start, duration, blocked, title, reason, detail]] of cases.e
   assert.equal(verdict.available, title === 'Available');
   assert.equal(verdict.reason, reason);
   assert.match(verdict.message, detail);
-  console.log(`T${index + 1} PASS | ${title} | HTML: ${message.textContent} | JS: ${verdict.message}`);
+
+  const appsmithVerdict = appsmithChecker.check(start, duration, blocked);
+  assert.equal(appsmithVerdict.available, title === 'Available');
+  assert.equal(appsmithVerdict.reason, reason);
+  assert.match(appsmithVerdict.message, detail);
+  console.log(`T${index + 1} PASS | ${title} | HTML: ${message.textContent} | RoomChecker: ${verdict.message} | Appsmith: ${appsmithVerdict.message}`);
 }
 
 assert.equal(htmlBookings(), fixture);
 assert.equal(JSON.stringify(checker.bookings), fixture);
-console.log('T8 PASS | Booking 10:00–11:00 unchanged in both implementations');
+assert.equal(JSON.stringify(appsmithChecker.bookings), fixture);
+console.log(`T${cases.length + 1} PASS | Booking 10:00–11:00 unchanged in all three implementations`);

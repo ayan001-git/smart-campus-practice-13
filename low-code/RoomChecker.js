@@ -15,7 +15,7 @@ export default {
     if (!/^\d+$/.test(String(durationText).trim()) || Number(durationText) === 0 || !Number.isSafeInteger(Number(durationText)))
       return {available:false, reason:"invalid", message:"Duration must be a whole number between 1 and 120."};
     const duration = Number(durationText);
-    if (duration > 120) return {available:false,reason:"too-long",message:"Duration must not exceed 120 minutes."};
+    if (duration > 120) return {available:false,reason:"too-long",message:"Duration exceeds the 120-minute limit. Enter 1–120 minutes."};
     if (blocked) return {available:false,reason:"blocked",message:"Study Room A is blocked."};
     if (start <= this.NOW) return {available:false,reason:"not-future",message:"Start time must be after 09:00."};
     if (start + duration > 1440) return {available:false,reason:"bad-bounds",message:"Requested interval must end by 24:00."};
