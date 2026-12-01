@@ -12,8 +12,8 @@
 - Feature branch: `fix/duration-feedback`
 - First feature commit: `fa9f047c77f1ae867a52c1bdf25ebb3e0a9b97fa` — `fix: clarify duration limit feedback`
 - Follow-up commits on the branch: `430d2e3` (boundary cases), `699a9e8` (test output), `d74c51d` (Appsmith export), then README/report corrections.
-- Issue #1: clearer over-limit message; owner `ayan001-git`.
-- Issue #2: shared regression coverage; owner `ayan001-git`. Its acceptance criteria now include duration 1 and 1.5.
+- [Issue #1](https://github.com/ayan001-git/smart-campus-practice-13/issues/1): clearer over-limit feedback; owner `ayan001-git`; acceptance criteria require rejecting 121, stating the allowed 1–120 range, keeping booking logic/data unchanged, and matching the HTML/Appsmith message. Closed by PR #3.
+- [Issue #2](https://github.com/ayan001-git/smart-campus-practice-13/issues/2): shared regression tests; owner `ayan001-git`; acceptance criteria cover 0, 1, 1.5, 120 and 121 across all three implementations, plus overlap, blocked room, adjacent interval and booking preservation. Closed by PR #3.
 - PR #3: https://github.com/ayan001-git/smart-campus-practice-13/pull/3 — approved by the independent reviewer and merged on 1 December 2026.
 - Merge commit: `7ddbdeca015ce7ba4a55e258dc4aef5ecbac875c`; follow-up evidence commit: `099362b557d6041364b044f44adb4a471b7f32ec`.
 
@@ -35,7 +35,7 @@ After merge, the Appsmith production app was published and checked using a 121-m
 ## Test evidence
 
 Commands: `node tests/shared-checks.cjs`  
-Runtime recorded for the feature check: Node.js 24.22.3. No CI status checks are configured.
+The committed evidence records the command and output; it does not record the Node.js version. No CI status checks are configured.
 
 The baseline output is in [practice-14-baseline-test-results.txt](practice-14-baseline-test-results.txt). It records seven behavior checks plus booking preservation across the original HTML and RoomChecker coverage. The feature output is in [practice-14-test-results.txt](practice-14-test-results.txt): T1–T10 passed across HTML, RoomChecker.js and Appsmith JSObject1.js; T11 confirms the booking stayed unchanged in all three.
 
@@ -55,13 +55,13 @@ The baseline output is in [practice-14-baseline-test-results.txt](practice-14-ba
 
 ## AI review log
 
-The AI review was advisory and based on the branch diff, test source and recorded test output.
+The AI review is advisory and was checked against the source files and committed test output.
 
-| Perspective | Finding | Evidence / classification |
-|---|---|---|
-| Security | The change adds fixed feedback text and local tests; it adds no credentials, external access or real booking data. | Confirmed by diff review. |
-| Performance | Booking and overlap logic are unchanged; runtime changes replace a string literal. | No new runtime work identified. |
-| Tests | Boundary, fractional, overlap, blocked, adjacent and preservation checks run across all three implementations. | Confirmed by test output. |
+| Perspective | Finding | Severity | Evidence and classification |
+|---|---|---|---|
+| Security | The checker uses fictional, fixed booking data and returns a verdict without creating or editing a booking. No credentials or production write calls were introduced by this change. | Informational | **Confirmed:** `index.html:3-4`, `low-code/RoomChecker.js:3, 26-29`, and `low-code/JSObject1.js:3, 5-7`. |
+| Performance | The over-limit path adds only a validation result and message; the overlap scan and booking data remain unchanged. | Informational | **Confirmed:** `low-code/RoomChecker.js:17-24` and `low-code/JSObject1.js:5-6`. No new I/O or repeated work was added. |
+| Tests | The suite covers duration 0, the valid lower bound 1, fractional 1.5, upper bound 120, over-limit 121, overlap, blocked room, adjacent interval, and booking preservation in all three implementations. | Low | **Confirmed:** `tests/shared-checks.cjs:38-47, 51-52, 76-77`; recorded output is in [practice-14-test-results.txt](practice-14-test-results.txt). No unverified or unsupported finding remains. |
 
 ## Bounded background-task specification and safeguards
 
