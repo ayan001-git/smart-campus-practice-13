@@ -1,86 +1,83 @@
-# Practice 14 — collaboration evidence
+# Practice 14 — collaboration and review evidence
 
 **Project:** Smart Campus Room Availability Checker  
-**Student:** Tursynmamet Ayan · **ID:** 24B032074 · **Class:** Tuesday, 13:00–16:00  
-**AI tool:** ChatGPT Codex · **Model family:** GPT-6 (exact build/version identifier was not exposed in this session).
+**Author:** Tursynmamet Ayan · **Student ID:** 24B032074  
+**Class:** Tuesday, 1 December 2026, 13:00–16:00  
+**AI tool:** ChatGPT Codex · **Model family:** GPT-6 (exact build identifier was not exposed).
 
-## Repository and change
+## Repository and change trail
 
 - Repository: https://github.com/ayan001-git/smart-campus-practice-13
 - Baseline: `main` at `a029f174107d35039890c0ac7fb4913c3102e49f`
 - Feature branch: `fix/duration-feedback`
-- Feature commit: `fa9f047c77f1ae867a52c1bdf25ebb3e0a9b97fa` — `fix: clarify duration limit feedback`
-- Issue #1: clearer feedback above 120 minutes (owner: `ayan001-git`, label: `enhancement`, open)
-- Issue #2: 121-minute regression test (owner: `ayan001-git`, label: `tests`, open)
-- PR #3: https://github.com/ayan001-git/smart-campus-practice-13/pull/3 (open; teammate has the PR link)
+- First feature commit: `fa9f047c77f1ae867a52c1bdf25ebb3e0a9b97fa` — `fix: clarify duration limit feedback`
+- Follow-up commits on the branch: `430d2e3` (boundary cases), `699a9e8` (test output), `d74c51d` (Appsmith export), then README/report corrections.
+- Issue #1: clearer over-limit message; owner `ayan001-git`.
+- Issue #2: shared regression coverage; owner `ayan001-git`. Its acceptance criteria now include duration 1 and 1.5.
+- PR #3: https://github.com/ayan001-git/smart-campus-practice-13/pull/3 (open, not merged).
 
-## Group contributions
+The single shared feature replaces the over-limit message with “Duration exceeds the 120-minute limit. Enter 1–120 minutes.” in the HTML demo, RoomChecker.js, Appsmith JSObject1.js and the repository’s Appsmith JSON export. The validation rule, schedule and booking decision logic are unchanged.
 
-The group works on one shared feature: clearer feedback when a room request exceeds 120 minutes, with regression coverage. Members contribute different roles to this same feature; each person does not need a separate feature.
+## Team and independent review
 
-| Member | Role and contribution | PR/commit evidence |
+| Member | ID / GitHub | Role and evidence |
 |---|---|---|
-| Tursynmamet Ayan (24B032074) | Author: created the issues, implemented the validation feedback, added and ran regression tests, and prepared the AI review and report. | [PR #3](https://github.com/ayan001-git/smart-campus-practice-13/pull/3); feature commit `fa9f047`; test and report commits are in the branch history. |
-| Teammate | One additional group member has joined. Record their real name, GitHub username, and actual review contribution after the review is complete. | PR review evidence is pending. |
+| Tursynmamet Ayan | 24B032074 · `ayan001-git` | Author: implemented the shared feature, extended and ran regression tests, and updated the evidence. |
+| Syrgabayev Nurislam Abdirakhmanuly | 24B032039 · `Nurisssss` | Reviewer: independently ran tests T1–T9, reviewed the diff and left two substantive inline comments. |
 
-The updated assignment requires 2–5 real members. The team has two members; add the teammate's name and actual review evidence to complete the roster.
+Review evidence: [Appsmith export comment](https://github.com/ayan001-git/smart-campus-practice-13/pull/3#discussion_r4756371448), [boundary test comment](https://github.com/ayan001-git/smart-campus-practice-13/pull/3#discussion_r4756457880), and [review decision](https://github.com/ayan001-git/smart-campus-practice-13/pull/3#pullrequestreview-6134230315).
 
-- Existing HTML demo: https://ayan001-git.github.io/smart-campus-practice-13/
-- Existing Appsmith demo: https://smart-campus-practice13.appsmith.com/app/smart-campus-practice-12/page1-6b0582ccb9542a02bf24e57e?environment=production
-- Native Appsmith export: [Smart-Campus-Appsmith.json](../low-code/Smart-Campus-Appsmith.json)
+Nurisssss’s initial decision was **CHANGES_REQUESTED**. In response, the export JSON was synchronized with the new text, the Appsmith editor draft was updated and its 121-minute preview showed the new message, and tests for 1 and 1.5 minutes were added. The review threads are being answered with those results. A second review and approval are still pending; the author has not approved their own PR. Keep the PR open and unmerged until the reviewer confirms the fixes.
 
-These published links still serve the current `main` version; the PR branch is not deployed. Publish the reviewed version after the merge gate is satisfied.
-
-The HTML demo and both Appsmith JavaScript objects use: “Duration exceeds the 120-minute limit. Enter 1–120 minutes.” The validation decision, fixed booking and interval logic are unchanged. The shared test suite exercises the HTML, `RoomChecker.js`, and Appsmith `JSObject1.js`; it checks duration 0, 120 and 121 and confirms that the booking remains unchanged in all three. `.gitignore` excludes dependency folders, environment files, build output and logs. No secrets or real booking data were added.
+The published Appsmith app has not been updated yet: its live production version remains the pre-review version. Publish the reviewed draft after the human review gate is satisfied, then confirm the live demo and export match.
 
 ## Test evidence
 
-**Baseline command:** `node tests/shared-checks.cjs`  
-Observed before the feature change: all seven behavior cases and the booking-preservation assertion passed in the original HTML and RoomChecker test coverage. The old HTML and Appsmith messages differed; the old 121-minute assertion only checked for “120”. Full baseline output is in [practice-14-baseline-test-results.txt](practice-14-baseline-test-results.txt).
+Commands: `node tests/shared-checks.cjs`  
+Runtime recorded for the feature check: Node.js 24.22.3. No CI status checks are configured.
 
-**Feature command:** `node tests/shared-checks.cjs`  
-**Runtime:** Node.js 24.22.3.  
-Observed after the test-coverage update: all eight behavior cases passed across the HTML demo, RoomChecker.js and Appsmith JSObject1.js; the booking remained 10:00–11:00 in all three. Full output is in [practice-14-test-results.txt](practice-14-test-results.txt). No CI status checks are configured; the local command is the recorded check.
+The baseline output is in [practice-14-baseline-test-results.txt](practice-14-baseline-test-results.txt). It records seven behavior checks plus booking preservation across the original HTML and RoomChecker coverage. The feature output is in [practice-14-test-results.txt](practice-14-test-results.txt): T1–T10 passed across HTML, RoomChecker.js and Appsmith JSObject1.js; T11 confirms the booking stayed unchanged in all three.
 
-| Case | Expected | Observed |
+| Test | Input / behavior | Result |
 |---|---|---|
-| 11:30, 30 min | Available | Available in all three |
-| 10:30, 60 min | Rejected: overlap | Rejected in all three |
-| 11:30, 30 min, blocked | Rejected: blocked | Rejected in all three |
-| 11:30, 0 min | Rejected: invalid duration | Rejected in all three |
-| 11:30, 120 min | Available | Available in all three |
-| 11:30, 121 min | Rejected with 120-minute limit and allowed range | Exact expected message in all three |
-| 08:30, 30 min | Rejected: start is not in future | Rejected in all three |
-| 11:00, 60 min | Available: adjacent to existing booking | Available in all three |
-| Booking data | Remains 10:00–11:00 | Unchanged in all three |
+| T1 | 11:30, 30 minutes | Available in all three |
+| T2 | 10:30, 60 minutes | Rejected: overlaps booking |
+| T3 | 11:30, 30 minutes, room blocked | Rejected: blocked |
+| T4 | 11:30, 0 minutes | Rejected: below minimum |
+| T5 | 11:30, 1 minute | Available at lower boundary |
+| T6 | 11:30, 1.5 minutes | Rejected: whole number required |
+| T7 | 11:30, 120 minutes | Available at upper boundary |
+| T8 | 11:30, 121 minutes | Rejected with exact updated 1–120 message |
+| T9 | 08:30, 30 minutes | Rejected: start is not in the future |
+| T10 | 11:00, 60 minutes | Available: adjacent interval |
+| T11 | Existing 10:00–11:00 booking | Unchanged in all three |
 
 ## AI review log
 
-Read-only review perspectives, verified against the code diff and test output:
+The AI review was advisory and based on the branch diff, test source and recorded test output.
 
-| Perspective | Finding | Evidence | Classification |
-|---|---|---|---|
-| Security | The change adds fixed validation text and local assertions; it adds no credentials, new inputs, permissions or external access. | Diff is limited to the message, shared tests, `.gitignore`, and report evidence. | Confirmed |
-| Performance | The interval algorithm and runtime work are unchanged. No quantitative speed claim is made. | Runtime edits change only a message literal; added test calls run in the test harness. | Confirmed |
-| Tests | 120 and 121 minute boundaries and the full over-limit message are checked in HTML, RoomChecker.js and JSObject1.js; overlap, blocked room, adjacent interval and booking preservation pass. | Feature test output. | Confirmed |
+| Perspective | Finding | Evidence / classification |
+|---|---|---|
+| Security | The change adds fixed feedback text and local tests; it adds no credentials, external access or real booking data. | Confirmed by diff review. |
+| Performance | Booking and overlap logic are unchanged; runtime changes replace a string literal. | No new runtime work identified. |
+| Tests | Boundary, fractional, overlap, blocked, adjacent and preservation checks run across all three implementations. | Confirmed by test output. |
 
-The AI review is advisory and does not replace the teammate's independent review. No unsupported claim was accepted.
+## Bounded background-task specification and safeguards
 
-## Human review and merge gate
+This is a task specification for optional delegated implementation, not a claim that a separate background agent ran.
 
-The repository and PR link have been shared with the teammate. Their GitHub username and review are not recorded yet. They should independently read the diff and acceptance criteria, leave at least two substantive comments or questions, and provide a justified review decision after the author responds. The author must not self-approve. Keep the PR unmerged until the human review and required checks are complete.
+- **Task:** add regression coverage for duration 1 and 1.5 to Issue #2.
+- **Allowed file:** `tests/shared-checks.cjs` only.
+- **Allowed commands:** inspect repository files, run `node tests/shared-checks.cjs`, and run `git diff --check`.
+- **Isolation:** use a feature branch and fictional schedule only; no secrets, network, production data or deployment.
+- **Forbidden:** editing booking logic/data, pushing to `main), merging, or approving its own work.
+- **Return:** focused diff, test output and a PR linked to Issue #2.
+- **Human gate / rollback:** teammate review before merge. If a merged change regresses behavior, revert the merge commit with `git revert <merge-commit-sha>`, rerun tests, and record the rollback.
 
-Before/after screenshots are not attached yet because the available browser rejected local-file URLs; no mock images are presented as screenshots. Add genuine screenshots before treating the submission checklist as complete.
+## Screenshots and remaining evidence
 
-## Bounded background-agent task for Issue #2
-
-**Allowed files:** `tests/shared-checks.cjs` only.  
-**Allowed commands/runtime:** inspect repository files; Node.js; run `node tests/shared-checks.cjs`; run `git diff --check`.  
-**Sandbox:** isolated feature branch, fictional schedule only, no network, no secrets, no production data.  
-**Forbidden:** credential access, production access, deployment, editing booking logic/data, pushing to `main`, direct merging or approving its own PR.  
-**Required return:** named branch, focused diff, test log and PR description linked to Issue #2.  
-**Human gate and rollback:** a teammate reviews and approves before merge. If the change causes a regression after merge, revert the merge commit with `git revert <merge-commit-sha>`, rerun the checks, and record the rollback.
+The assignment requests genuine before/after screenshots. They are not in the repository yet, so this evidence item is **incomplete**; no screenshot is claimed or fabricated. Add screenshots of the published before state and reviewed after state, then link them here. After approval, publish the updated Appsmith draft and verify the live page.
 
 ## Reflection
 
-The issue-to-branch-to-commit trail makes the single shared change reviewable. The explicit 120-minute boundary and 121-minute regression case reduce the chance that a later wording edit hides a broken limit. Testing all three implementations catches drift between the live HTML, reusable checker and Appsmith object; booking snapshot assertions verify that the change leaves existing bookings alone.
+A single shared feature let the team divide implementation and review while keeping one traceable change. The reviewer’s comments improved coverage of the complete integer range, and the aligned Appsmith export reduces drift between the code and deliverable. The remaining review, screenshot and production-publish steps are recorded as pending rather than reported as complete.
