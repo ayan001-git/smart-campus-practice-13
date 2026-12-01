@@ -2,23 +2,27 @@
 
 **Project:** Smart Campus Room Availability Checker  
 **Student:** Tursynmamet Ayan · **ID:** 24B032074 · **Class:** Tuesday, 13:00–16:00  
-**AI tool:** ChatGPT Codex, model/version identifier not exposed in this session.
+**AI tool:** ChatGPT Codex; the exact model build/version identifier was not exposed in this session.
 
 ## Repository and change
 
 - Repository: https://github.com/ayan001-git/smart-campus-practice-13
 - Baseline: `main` at `a029f174107d35039890c0ac7fb4913c3102e49f`
 - Feature branch: `fix/duration-feedback`
+- First feature commit: `fa9f047c77f1ae867a52c1bdf25ebb3e0a9b97fa` — `fix: clarify duration limit feedback`
 - Issue #1: regression test for 121 minutes (owner: `ayan001-git`, label: `tests`, open)
 - Issue #2: clearer message above 120 minutes (owner: `ayan001-git`, label: `enhancement`, open)
-- PR: to be recorded after the branch commit is published.
+- PR #3: https://github.com/ayan001-git/smart-campus-practice-13/pull/3 (open; awaiting a teammate review)
 
 The HTML demo and both Appsmith JavaScript objects now use: “Duration exceeds the 120-minute limit. Enter 1–120 minutes.” The validation decision, fixed booking and interval logic are unchanged. The shared test suite now checks that 120 is accepted and 121 is rejected with the full message. `.gitignore` excludes dependency folders, environment files, build output and logs. No secrets or real booking data were added.
 
 ## Test evidence
 
-Command: `node tests/shared-checks.cjs`  
-Observed: all eight behavior cases and the unchanged-booking assertion passed. Full output is in [practice-14-test-results.txt](practice-14-test-results.txt).
+Baseline command: `node tests/shared-checks.cjs`  
+Observed before the change: all seven behavior cases and the unchanged-booking assertion passed. The old HTML and Appsmith messages used different wording; the old 121-minute assertion only checked for “120”. Full baseline output is in [practice-14-baseline-test-results.txt](practice-14-baseline-test-results.txt).
+
+Feature command: `node tests/shared-checks.cjs`  
+Observed after the change: all eight behavior cases and the unchanged-booking assertion passed. Full output is in [practice-14-test-results.txt](practice-14-test-results.txt). No CI status checks are configured on this commit; the local command is the recorded check.
 
 | Case | Expected | Observed |
 |---|---|---|
@@ -40,20 +44,22 @@ Read-only review perspectives, checked against the patch and test output:
 |---|---|---|---|
 | Security | The change adds only fixed validation text and a test assertion; no credentials, new inputs, permissions or external access. | Diff limited to `index.html`, `low-code/RoomChecker.js`, `low-code/JSObject1.js`, and `tests/shared-checks.cjs`. | Confirmed |
 | Performance | The interval algorithm and runtime work are unchanged. No quantitative speed claim is made. | Diff changes message literals and the test case list only. | Confirmed |
-| Tests | 121-minute feedback and the 120-minute boundary are now explicitly checked in both implementations; overlap, blocked-room, adjacent-interval and booking-preservation cases passed. | `node tests/shared-checks.cjs` output. | Confirmed |
+| Tests | 121-minute feedback and the 120-minute boundary are now explicitly checked in both implementations; overlap, blocked-room, adjacent-interval and booking-preservation cases passed. | Feature test output. | Confirmed |
 
-No unsupported AI finding was accepted. The review is advisory and does not replace a teammate's code review.
+The AI review is advisory and does not replace a teammate's code review. No unsupported finding was accepted.
 
 ## Human review and merge gate
 
-A real teammate review is required. The author must not self-approve. Until a teammate comments on the diff, responds to at least two substantive review questions, and approves after checks pass, the PR must remain unmerged. Before/after screenshots are not attached yet because the available browser rejected local-file URLs; no mock images are presented as screenshots. Add genuine screenshots before treating the submission checklist as complete.
+A real teammate review is still required; no reviewer username has been provided yet. The author must not self-approve. The teammate must leave at least two substantive comments or questions; the author should respond and update the branch where needed; the teammate must approve after checks pass. Keep the PR unmerged until then.
+
+Before/after screenshots are not attached yet because the available browser rejected local-file URLs; no mock images are presented as screenshots. Add genuine screenshots before treating the submission checklist as complete.
 
 ## Bounded background-agent task for Issue #1
 
 **Allowed files:** `tests/shared-checks.cjs` only.  
 **Allowed commands/runtime:** inspect repository files; Node.js 22; run `node tests/shared-checks.cjs`; run `git diff --check`.  
 **Sandbox:** isolated feature branch, fictional schedule only, no network, no secrets, no production data.  
-**Forbidden:** credential access, production access, deployment, editing booking logic/data, pushing to `main), direct merging or approving its own PR.  
+**Forbidden:** credential access, production access, deployment, editing booking logic/data, pushing to `main`, direct merging or approving its own PR.  
 **Required return:** named branch, focused diff, test log and PR description linked to Issue #1.  
 **Human gate and rollback:** a teammate reviews and approves before merge. If the change causes a regression after merge, revert the merge commit with `git revert <merge-commit-sha>`, rerun the checks, and record the rollback.
 
