@@ -27,7 +27,7 @@ The single shared feature replaces the over-limit message with “Duration excee
 
 Review evidence: [Appsmith export comment](https://github.com/ayan001-git/smart-campus-practice-13/pull/3#discussion_r4756371448), [boundary test comment](https://github.com/ayan001-git/smart-campus-practice-13/pull/3#discussion_r4756457880), and [review decision](https://github.com/ayan001-git/smart-campus-practice-13/pull/3#pullrequestreview-6134230315).
 
-Nurisssss’s initial decision was **CHANGES_REQUESTED**. In response, the export JSON was synchronized with the new text, the Appsmith editor draft was updated and its 121-minute preview showed the new message, and tests for 1 and 1.5 minutes were added. The review threads are being answered with those results. A second review and approval are still pending; the author has not approved their own PR. Keep the PR open and unmerged until the reviewer confirms the fixes.
+Nurisssss’s initial decision was **CHANGES_REQUESTED**. In response, the export JSON was synchronized with the new text, the Appsmith editor draft was updated and its 121-minute preview showed the new message, and tests for 1 and 1.5 minutes were added. I replied to both inline review threads with those results and requested a second review from Nurisssss. A second review and approval are still pending; the author has not approved their own PR. Keep the PR open and unmerged until the reviewer confirms the fixes.
 
 The published Appsmith app has not been updated yet: its live production version remains the pre-review version. Publish the reviewed draft after the human review gate is satisfied, then confirm the live demo and export match.
 
