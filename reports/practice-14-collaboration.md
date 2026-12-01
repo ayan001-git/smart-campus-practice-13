@@ -10,8 +10,8 @@
 - Baseline: `main` at `a029f174107d35039890c0ac7fb4913c3102e49f`
 - Feature branch: `fix/duration-feedback`
 - First feature commit: `fa9f047c77f1ae867a52c1bdf25ebb3e0a9b97fa` — `fix: clarify duration limit feedback`
-- Issue #1: regression test for 121 minutes (owner: `ayan001-git`, label: `tests`, open)
-- Issue #2: clearer message above 120 minutes (owner: `ayan001-git`, label: `enhancement`, open)
+- Issue #1: clearer feedback above 120 minutes (owner: `ayan001-git`, label: `enhancement`, open)
+- Issue #2: 121-minute regression test (owner: `ayan001-git`, label: `tests`, open)
 - PR #3: https://github.com/ayan001-git/smart-campus-practice-13/pull/3 (open; awaiting a teammate review)
 - Existing HTML demo: https://ayan001-git.github.io/smart-campus-practice-13/
 - Existing Appsmith demo: https://smart-campus-practice13.appsmith.com/app/smart-campus-practice-12/page1-6b0582ccb9542a02bf24e57e?environment=production
@@ -59,13 +59,13 @@ A real teammate review is still required; no reviewer username has been provided
 
 Before/after screenshots are not attached yet because the available browser rejected local-file URLs; no mock images are presented as screenshots. Add genuine screenshots before treating the submission checklist as complete.
 
-## Bounded background-agent task for Issue #1
+## Bounded background-agent task for Issue #2
 
 **Allowed files:** `tests/shared-checks.cjs` only.  
 **Allowed commands/runtime:** inspect repository files; Node.js 22; run `node tests/shared-checks.cjs`; run `git diff --check`.  
 **Sandbox:** isolated feature branch, fictional schedule only, no network, no secrets, no production data.  
 **Forbidden:** credential access, production access, deployment, editing booking logic/data, pushing to `main`, direct merging or approving its own PR.  
-**Required return:** named branch, focused diff, test log and PR description linked to Issue #1.  
+**Required return:** named branch, focused diff, test log and PR description linked to Issue #2.  
 **Human gate and rollback:** a teammate reviews and approves before merge. If the change causes a regression after merge, revert the merge commit with `git revert <merge-commit-sha>`, rerun the checks, and record the rollback.
 
 ## Reflection
