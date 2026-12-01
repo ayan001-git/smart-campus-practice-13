@@ -30,7 +30,7 @@ Review evidence: [Appsmith export comment](https://github.com/ayan001-git/smart-
 
 Nurisssss’s initial decision was **CHANGES_REQUESTED**. The export JSON was synchronized with the new text, the Appsmith editor draft was updated, and tests for 1 and 1.5 minutes were added. After checking those changes, Nurisssss confirmed T1–T11 pass, said both review comments were addressed, and submitted **APPROVED**. The PR was then merged; the author did not approve their own PR.
 
-After merge, the Appsmith production app was published and checked using a 121-minute request. It displayed: “Duration exceeds the 120-minute limit. Enter 1–120 minutes.” The live application is [available here](https://smart-campus-practice13.appsmith.com/app/smart-campus-practice-12/page1-6b0582ccb9542a02bf24e57e?environment=production).
+After merge, the Appsmith production app was published and checked using a 121-minute request. It displayed: “Duration exceeds the 120-minute limit. Enter 1–120 minutes.” The [Appsmith JSON export](../low-code/Smart-Campus-Appsmith.json) is included. The live application is [available here](https://smart-campus-practice13.appsmith.com/app/smart-campus-practice-12/page1-6b0582ccb9542a02bf24e57e?environment=production).
 
 ## Test evidence
 
@@ -39,19 +39,19 @@ The committed evidence records the command and output; it does not record the No
 
 The baseline output is in [practice-14-baseline-test-results.txt](practice-14-baseline-test-results.txt). It records seven behavior checks plus booking preservation across the original HTML and RoomChecker coverage. The feature output is in [practice-14-test-results.txt](practice-14-test-results.txt): T1–T10 passed across HTML, RoomChecker.js and Appsmith JSObject1.js; T11 confirms the booking stayed unchanged in all three.
 
-| Test | Input / behavior | Result |
-|---|---|---|
-| T1 | 11:30, 30 minutes | Available in all three |
-| T2 | 10:30, 60 minutes | Rejected: overlaps booking |
-| T3 | 11:30, 30 minutes, room blocked | Rejected: blocked |
-| T4 | 11:30, 0 minutes | Rejected: below minimum |
-| T5 | 11:30, 1 minute | Available at lower boundary |
-| T6 | 11:30, 1.5 minutes | Rejected: whole number required |
-| T7 | 11:30, 120 minutes | Available at upper boundary |
-| T8 | 11:30, 121 minutes | Rejected with exact updated 1–120 message |
-| T9 | 08:30, 30 minutes | Rejected: start is not in the future |
-| T10 | 11:00, 60 minutes | Available: adjacent interval |
-| T11 | Existing 10:00–11:00 booking | Unchanged in all three |
+| Test | Input / behavior | Expected result | Observed result |
+|---|---|---|---|
+| T1 | 11:30, 30 minutes | Available in all three | PASS: matched in all three implementations |
+| T2 | 10:30, 60 minutes | Rejected: overlaps booking | PASS: matched in all three implementations |
+| T3 | 11:30, 30 minutes, room blocked | Rejected: blocked | PASS: matched in all three implementations |
+| T4 | 11:30, 0 minutes | Rejected: below minimum | PASS: matched in all three implementations |
+| T5 | 11:30, 1 minute | Available at lower boundary | PASS: matched in all three implementations |
+| T6 | 11:30, 1.5 minutes | Rejected: whole number required | PASS: matched in all three implementations |
+| T7 | 11:30, 120 minutes | Available at upper boundary | PASS: matched in all three implementations |
+| T8 | 11:30, 121 minutes | Rejected with exact updated 1–120 message | PASS: matched in all three implementations |
+| T9 | 08:30, 30 minutes | Rejected: start is not in the future | PASS: matched in all three implementations |
+| T10 | 11:00, 60 minutes | Available: adjacent interval | PASS: matched in all three implementations |
+| T11 | Existing 10:00–11:00 booking | Unchanged in all three | PASS: matched in all three implementations |
 
 ## AI review log
 
@@ -67,15 +67,20 @@ The AI review is advisory and was checked against the source files and committed
 
 This is a task specification for optional delegated implementation, not a claim that a separate background agent ran.
 
-- **Task:** add regression coverage for duration 1 and 1.5 to Issue #2.
+- **Task:** add a regression test for the exact 121-minute validation message in Issue #2. Also cover 1 and 1.5 minutes as requested in review.
+- **Runtime:** Node.js 22 LTS. Run the shared suite using the built-in Node.js modules.
 - **Allowed file:** `tests/shared-checks.cjs` only.
 - **Allowed commands:** inspect repository files, run `node tests/shared-checks.cjs`, and run `git diff --check`.
 - **Isolation:** use a feature branch and fictional schedule only; no secrets, network, production data or deployment.
 - **Forbidden:** editing booking logic/data, pushing to `main`, merging, or approving its own work.
 - **Return:** focused diff, test output and a PR linked to Issue #2.
-- **Human gate / rollback:** teammate review before merge. If a merged change regresses behavior, revert the merge commit with `git revert <merge-commit-sha>`, rerun tests, and record the rollback.
+- **Human gate / rollback:** teammate review before merge. If a merged change regresses behavior, prepare a revert on a new branch with `git revert -m 1 <merge-commit-sha>` and submit it for review, rerun tests, and record the rollback.
 
 ## Screenshot evidence
+
+- [Issue tracker: both linked issues closed](screenshots/issues-1-2.webp)
+- [Reviewer test run before the review fixes: T1–T9](screenshots/tests-before-review.webp). This is the first feature-branch review, distinct from the repository baseline log.
+- [PR conversation: initial request for changes, replies and final approval](https://github.com/ayan001-git/smart-campus-practice-13/pull/3#pullrequestreview-6134230315).
 
 The repository includes the reviewer’s final approval and terminal output confirming T1–T11: [approval screenshot](screenshots/reviewer-approval.webp) · [test screenshot](screenshots/tests-T1-T11.jpg).
 
