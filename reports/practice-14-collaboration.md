@@ -2,7 +2,7 @@
 
 **Project:** Smart Campus Room Availability Checker  
 **Student:** Tursynmamet Ayan · **ID:** 24B032074 · **Class:** Tuesday, 13:00–16:00  
-**AI tool:** ChatGPT Codex; the exact model build/version identifier was not exposed in this session.
+**AI tool:** ChatGPT Codex · **Model family:** GPT-6 (exact build/version identifier was not exposed in this session).
 
 ## Repository and change
 
