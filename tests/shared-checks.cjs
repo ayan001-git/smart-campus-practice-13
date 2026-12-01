@@ -7,6 +7,8 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const roomCheckerSource = fs.readFileSync(path.join(root, 'low-code', 'RoomChecker.js'), 'utf8');
 const checker = vm.runInNewContext(roomCheckerSource.replace(/^export default /, 'checker = '), {});
+const appsmithSource = fs.readFileSync(path.join(root, 'low-code', 'JSObject1.js'), 'utf8');
+const appsmithChecker = vm.runInNewContext(appsmithSource.replace(/^export default /, 'checker = '), {});
 
 const handlers = {};
 const fields = {
@@ -45,6 +47,7 @@ const cases = [
 const fixture = '[{"start":600,"end":660}]';
 assert.equal(htmlBookings(), fixture);
 assert.equal(JSON.stringify(checker.bookings), fixture);
+assert.equal(JSON.stringify(appsmithChecker.bookings), fixture);
 
 for (const [index, [start, duration, blocked, title, reason, detail]] of cases.entries()) {
   fields.start.value = start;
@@ -59,9 +62,15 @@ for (const [index, [start, duration, blocked, title, reason, detail]] of cases.e
   assert.equal(verdict.available, title === 'Available');
   assert.equal(verdict.reason, reason);
   assert.match(verdict.message, detail);
-  console.log(`T${index + 1} PASS | ${title} | HTML: ${message.textContent} | JS: ${verdict.message}`);
+
+  const appsmithVerdict = appsmithChecker.check(start, duration, blocked);
+  assert.equal(appsmithVerdict.available, title === 'Available');
+  assert.equal(appsmithVerdict.reason, reason);
+  assert.match(appsmithVerdict.message, detail);
+  console.log(`T${index + 1} PASS | ${title} | HTML: ${message.textContent} | RoomChecker: ${verdict.message} | Appsmith: ${appsmithVerdict.message}`);
 }
 
 assert.equal(htmlBookings(), fixture);
 assert.equal(JSON.stringify(checker.bookings), fixture);
-console.log('T9 PASS | Booking 10:00–11:00 unchanged in both implementations');
+assert.equal(JSON.stringify(appsmithChecker.bookings), fixture);
+console.log('T9 PASS | Booking 10:00–11:00 unchanged in all three implementations');
