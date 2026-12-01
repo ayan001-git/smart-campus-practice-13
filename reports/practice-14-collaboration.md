@@ -13,6 +13,11 @@
 - Issue #1: regression test for 121 minutes (owner: `ayan001-git`, label: `tests`, open)
 - Issue #2: clearer message above 120 minutes (owner: `ayan001-git`, label: `enhancement`, open)
 - PR #3: https://github.com/ayan001-git/smart-campus-practice-13/pull/3 (open; awaiting a teammate review)
+- Existing HTML demo: https://ayan001-git.github.io/smart-campus-practice-13/
+- Existing Appsmith demo: https://smart-campus-practice13.appsmith.com/app/smart-campus-practice-12/page1-6b0582ccb9542a02bf24e57e?environment=production
+- Native Appsmith export: [Smart-Campus-Appsmith.json](../low-code/Smart-Campus-Appsmith.json)
+
+These published links still serve the current `main` version; the PR branch is not deployed. Publish the reviewed version after the merge gate is satisfied.
 
 The HTML demo and both Appsmith JavaScript objects now use: “Duration exceeds the 120-minute limit. Enter 1–120 minutes.” The validation decision, fixed booking and interval logic are unchanged. The shared test suite now checks that 120 is accepted and 121 is rejected with the full message. `.gitignore` excludes dependency folders, environment files, build output and logs. No secrets or real booking data were added.
 
