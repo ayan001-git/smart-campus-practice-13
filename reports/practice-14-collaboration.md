@@ -13,6 +13,16 @@
 - Issue #1: clearer feedback above 120 minutes (owner: `ayan001-git`, label: `enhancement`, open)
 - Issue #2: 121-minute regression test (owner: `ayan001-git`, label: `tests`, open)
 - PR #3: https://github.com/ayan001-git/smart-campus-practice-13/pull/3 (open; awaiting a teammate review)
+
+## Group contributions (updated PDF requirement)
+
+| Member | Role and contribution | PR/commit evidence |
+|---|---|---|
+| Tursynmamet Ayan (24B032074) | Author: created the issues, implemented the validation feedback, added and ran regression tests, and prepared the AI review and report. | [PR #3](https://github.com/ayan001-git/smart-campus-practice-13/pull/3); feature commits `fa9f047`, `65631fd`, `0ec8f93`, `59fe12c`, `af06b79`. |
+| Additional group member | Not provided yet. Add a real participant, their contribution, and their PR/commit links. | Pending user-provided details. |
+
+The updated assignment requires 2–5 real members. This roster is incomplete until at least one additional group member and their actual contribution/evidence are recorded.
+
 - Existing HTML demo: https://ayan001-git.github.io/smart-campus-practice-13/
 - Existing Appsmith demo: https://smart-campus-practice13.appsmith.com/app/smart-campus-practice-12/page1-6b0582ccb9542a02bf24e57e?environment=production
 - Native Appsmith export: [Smart-Campus-Appsmith.json](../low-code/Smart-Campus-Appsmith.json)
